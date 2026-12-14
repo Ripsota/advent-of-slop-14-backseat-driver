@@ -1,32 +1,28 @@
-# My Advent of AI Slop entry
+# Backseat Driver — Advent of AI Slop (Day 14)
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+A cheerful Christmas Eve sleigh-command game built for Day 14 of [Advent of AI Slop](https://advent-of-slop.quesma.com).
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+You play as Santa Claus riding in the back of the sleigh, shouting orders through your megaphone to Rudolph and the reindeer team while reading advance Elf Lookout warnings to dodge hazards and drop **12 gifts** into glowing chimneys before the **75-second** midnight deadline.
 
-## Publishing
+## How to play
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+- **Shout commands (optional Microphone mode)** or use the on-screen megaphone buttons / keyboard:
+  - **UP / CLIMB** (`W` / `↑` / say `"up"` or `"climb"`): Fly to a higher lane (`HIGH` / `MID` / `LOW`).
+  - **DOWN / DIVE** (`S` / `↓` / say `"down"` or `"dive"`): Drop to a lower lane.
+  - **DROP GIFT** (`Space` / say `"drop"` or `"present"`): Release a parachuting gift into a chimney.
+  - **FASTER / MUSH** (`D` / `→` / say `"faster"` or `"mush"`): Speed up to beat the clock.
+  - **SLOW / WHOA** (`A` / `←` / say `"slow"` or `"whoa"`): Steady the sleigh for tricky chimney drops.
+- **Elf Lookout**: Displays upcoming obstacles (giant spruce trees, clocktower spires, thunder snowclouds, parade balloons, startled owls, tinsel sky banners) and target chimneys **before** they enter the screen.
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+## Sources
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+- **Graphics & Animations**: Procedurally drawn in-browser with the [HTML5 Canvas 2D API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API). No external images or sprites.
+- **Audio**: Procedurally synthesized in-browser with the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API). No external sound files.
+- **Voice Commands**: Browser-native [Web Speech API (`SpeechRecognition`)](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition) and microphone level metering via `AnalyserNode`.
+- **Template**: Built from [QuesmaOrg/advent-of-slop-template](https://github.com/QuesmaOrg/advent-of-slop-template) using Vite and TypeScript.
 
-## More
+## How it was made
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
-
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
-
-```sh
-pnpm install
-pnpm dev      # http://localhost:5173/
-pnpm build
-```
+- **Agent**: Antigravity
+- **Model**: Gemini 4 Hydrogen (High)
+- **Tokens used**: Not exposed directly inside the agent session environment.
